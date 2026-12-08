@@ -1,6 +1,6 @@
 {
   "name": "@amadeus-it-group/angular-markdown-builder",
-  "version": "0.0.0-SNAPSHOT",
+  "version": "3.2.0",
   "description": "Angular builders to generate components and routes from Markdown, for documentation portals and component library showcases.",
   "keywords": [
     "angular",
