@@ -1,0 +1,15 @@
+[
+  {
+    "tag": "test-demo-tag",
+    "importName": "TestDemoComponent",
+    "importFile": "./demos/test-demo/testdemo.component.ts",
+    "title": "Democomponent Test Title",
+    "componentName": "Test Component"
+  },
+  {
+    "tag": "another-demo-tag",
+    "importFile": "./demos/another-demo/anotherdemo.component.ts",
+    "title": "Another Title",
+    "componentName": "Another Test Component"
+  }
+]

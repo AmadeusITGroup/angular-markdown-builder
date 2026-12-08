@@ -1,0 +1,128 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`gen-demo builder > works 1`] = `
+{
+  "another-demo-tag.ts": "import { Component, input } from '@angular/core';
+import ImportDemoComponent from "../source/demos/another-demo/anotherdemo.component.ts";
+
+
+@Component({
+  selector: "another-demo-tag-wrapped",
+  imports: [
+    ImportDemoComponent, 
+  ],
+  template: \`
+    <h1>{{ title() }}</h1>
+    <another-demo-tag></another-demo-tag>
+  \`
+})
+export class DemoTemplateComponent {
+  readonly title = input('Another Title');
+  readonly files = [
+    {"name":"anotherdemo.component.ts","code":"// component source code\\n"},{"name":"file.css","code":"/* CSS source file */\\n"},{"name":"template.html","code":"<!-- html template -->\\n"}
+  ];
+  readonly mainImport: { name?: string; path: string; tag: string } = {
+    path: "anotherdemo.component.ts", tag: "another-demo-tag"
+  } as { name?: string; path: string; tag: string };
+  readonly componentName = 'Another Test Component';
+}
+",
+  "components.json": "[
+  {
+    "tag": "test-demo-tag-wrapped",
+    "importFile": "./test-demo-tag",
+    "importName": "DemoTemplateComponent"
+  },
+  {
+    "tag": "another-demo-tag-wrapped",
+    "importFile": "./another-demo-tag",
+    "importName": "DemoTemplateComponent"
+  }
+]",
+  "test-demo-tag.ts": "import { Component, input } from '@angular/core';
+import { TestDemoComponent as ImportDemoComponent } from "../source/demos/test-demo/testdemo.component.ts";
+
+
+@Component({
+  selector: "test-demo-tag-wrapped",
+  imports: [
+    ImportDemoComponent, 
+  ],
+  template: \`
+    <h1>{{ title() }}</h1>
+    <test-demo-tag></test-demo-tag>
+  \`
+})
+export class DemoTemplateComponent {
+  readonly title = input('Democomponent Test Title');
+  readonly files = [
+    {"name":"file.scss","code":"/* SCSS */\\n"},{"name":"testdemo.component.ts","code":"// sample file source code\\n"}
+  ];
+  readonly mainImport: { name?: string; path: string; tag: string } = {
+    name: "TestDemoComponent", path: "testdemo.component.ts", tag: "test-demo-tag"
+  } as { name?: string; path: string; tag: string };
+  readonly componentName = 'Test Component';
+}
+",
+}
+`;
+
+exports[`gen-demo builder > works 2`] = `
+{
+  "another-demo-tag.ts": "import { Component, input } from '@angular/core';
+import ImportDemoComponent from "../source/demos/another-demo/anotherdemo.component.ts";
+
+
+@Component({
+  selector: "another-demo-tag-wrapped",
+  imports: [
+    ImportDemoComponent, 
+  ],
+  template: \`
+    <h1>{{ title() }}</h1>
+    <another-demo-tag></another-demo-tag>
+  \`
+})
+export class DemoTemplateComponent {
+  readonly title = input('Another Title');
+  readonly files = [
+    {"name":"anotherdemo.component.ts","code":"// modified source code"},{"name":"file.css","code":"/* CSS source file */\\n"},{"name":"template.html","code":"<!-- html template -->\\n"}
+  ];
+  readonly mainImport: { name?: string; path: string; tag: string } = {
+    path: "anotherdemo.component.ts", tag: "another-demo-tag"
+  } as { name?: string; path: string; tag: string };
+  readonly componentName = 'Another Test Component';
+}
+",
+}
+`;
+
+exports[`gen-demo builder > works 3`] = `
+{
+  "another-demo-tag.ts": "import { Component, input } from '@angular/core';
+import ImportDemoComponent from "../source/demos/another-demo/anotherdemo.component.ts";
+
+
+@Component({
+  selector: "another-demo-tag-wrapped",
+  imports: [
+    ImportDemoComponent, 
+  ],
+  template: \`
+    <h1>{{ title() }}</h1>
+    <another-demo-tag></another-demo-tag>
+  \`
+})
+export class DemoTemplateComponent {
+  readonly title = input('Another Title');
+  readonly files = [
+    {"name":"another-file.ts","code":"// new file"},{"name":"anotherdemo.component.ts","code":"// modified source code"},{"name":"file.css","code":"/* CSS source file */\\n"},{"name":"template.html","code":"<!-- html template -->\\n"}
+  ];
+  readonly mainImport: { name?: string; path: string; tag: string } = {
+    path: "anotherdemo.component.ts", tag: "another-demo-tag"
+  } as { name?: string; path: string; tag: string };
+  readonly componentName = 'Another Test Component';
+}
+",
+}
+`;

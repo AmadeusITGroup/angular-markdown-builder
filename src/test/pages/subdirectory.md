@@ -1,0 +1,3 @@
+---
+someInheritedData: someInheritedValue
+---

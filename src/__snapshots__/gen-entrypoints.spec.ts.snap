@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`gen-demo builder > works 1`] = `
+{
+  "another-demo-tag/index.ts": "export * from "../../../demos/another-demo/anotherdemo.component.ts";",
+  "another-demo-tag/ng-package.json": "{"lib":{"entryFile":"../../../demos/another-demo/anotherdemo.component.ts.ts"}}",
+  "components.json": "[
+  {
+    "tag": "test-demo-tag",
+    "importName": "TestDemoComponent",
+    "importFile": "./test-demo-tag"
+  },
+  {
+    "tag": "another-demo-tag",
+    "importFile": "./another-demo-tag"
+  }
+]",
+  "test-demo-tag/index.ts": "export * from "../../../demos/test-demo/testdemo.component.ts";",
+  "test-demo-tag/ng-package.json": "{"lib":{"entryFile":"../../../demos/test-demo/testdemo.component.ts.ts"}}",
+}
+`;

@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "df-md-section",
+    "importName": "MdSectionComponent",
+    "importFile": "@design-factory/df-portal-common/tags/df-md-section"
+  },
+  {
+    "tag": "df-portal-common-code",
+    "importName": "CodeComponent",
+    "importFile": "@design-factory/df-portal-common/tags/df-portal-common-code"
+  }
+]

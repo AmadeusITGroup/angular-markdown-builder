@@ -1,0 +1,622 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`gen-md builder > works 1`] = `
+{
+  "index.ts": "import { Route } from '@angular/router';
+import route0 from "./subdirectory";
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "overview" },
+  {
+    path: "overview",
+    loadComponent: async () => (await import("./overview.component")).default
+  },
+  {
+    path: "myroute1",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    },
+    loadComponent: async () => (await import("./myroute1.component")).default
+  },
+  {
+    path: "myroute2",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    },
+    loadComponent: async () => (await import("./myroute2.component")).default
+  },
+  {
+    path: "subdirectory",
+    data: {
+      "someInheritedData": "someInheritedValue"
+    },
+    children: route0
+  }] satisfies Route[];
+",
+  "myroute1.component.ts": "import { Component } from '@angular/core';
+
+
+@Component({
+  selector: "md-route-myroute1",
+  preserveWhitespaces: true,
+  imports: [
+    
+  ],
+  template: "<div class=\\"mb-4\\">Test route 1</div>"
+})
+export default class MarkdownComponent {
+  
+}
+",
+  "myroute2.component.ts": "import { Component } from '@angular/core';
+
+
+@Component({
+  selector: "md-route-myroute2",
+  preserveWhitespaces: true,
+  imports: [
+    
+  ],
+  template: "<div class=\\"mb-4\\">Test route 1</div>"
+})
+export default class MarkdownComponent {
+  
+}
+",
+  "overview.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+
+
+@Component({
+  selector: "md-route-overview",
+  preserveWhitespaces: true,
+  imports: [
+    import0, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/><div class=\\"mb-4\\">Overview page</div>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "Overview";
+}
+",
+  "subdirectory/index.ts": "import { Route } from '@angular/router';
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "subroute1" },
+  {
+    path: "subroute1",
+    data: {
+      "someData": "myValue"
+    },
+    loadComponent: async () => (await import("./subroute1.component")).default
+  }] satisfies Route[];
+",
+  "subdirectory/subroute1.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+
+
+@Component({
+  selector: "md-route-subdirectory-subroute1",
+  preserveWhitespaces: true,
+  imports: [
+    import0, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "Route 1";
+}
+",
+}
+`;
+
+exports[`gen-md builder > works 2`] = `
+{
+  "index.ts": "import { Route } from '@angular/router';
+import route0 from "./subdirectory";
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "overview" },
+  {
+    path: "overview",
+    loadComponent: async () => (await import("./overview.component")).default
+  },
+  {
+    path: "myroute1",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    },
+    loadComponent: async () => (await import("./myroute1.component")).default
+  },
+  {
+    path: "myroute2",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    },
+    loadComponent: async () => (await import("./myroute2.component")).default
+  },
+  {
+    path: "newpage",
+    loadComponent: async () => (await import("./newpage.component")).default
+  },
+  {
+    path: "subdirectory",
+    data: {
+      "someInheritedData": "someInheritedValue"
+    },
+    children: route0
+  }] satisfies Route[];
+",
+  "newpage.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+
+
+@Component({
+  selector: "md-route-newpage",
+  preserveWhitespaces: true,
+  imports: [
+    import0, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "new page";
+}
+",
+}
+`;
+
+exports[`gen-md builder > works 3`] = `
+{
+  "newpage.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+
+
+@Component({
+  selector: "md-route-newpage",
+  preserveWhitespaces: true,
+  imports: [
+    import0, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/><div class=\\"mb-4\\">Modified content</div>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "new page";
+}
+",
+}
+`;
+
+exports[`gen-md builder > works 4`] = `
+{
+  "index.ts": "import { Route } from '@angular/router';
+import route0 from "./subdirectory";
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "overview" },
+  {
+    path: "overview",
+    loadComponent: async () => (await import("./overview.component")).default
+  },
+  {
+    path: "myroute1",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    },
+    loadComponent: async () => (await import("./myroute1.component")).default
+  },
+  {
+    path: "myroute2",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    },
+    loadComponent: async () => (await import("./myroute2.component")).default
+  },
+  {
+    path: "newpage",
+    title: "New page",
+    loadComponent: async () => (await import("./newpage.component")).default
+  },
+  {
+    path: "subdirectory",
+    data: {
+      "someInheritedData": "someInheritedValue"
+    },
+    children: route0
+  }] satisfies Route[];
+",
+}
+`;
+
+exports[`gen-md builder > works 5`] = `
+{
+  "newpage.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+import import1 from "@my-lib/my-import/path";
+
+
+@Component({
+  selector: "md-route-newpage",
+  preserveWhitespaces: true,
+  imports: [
+    import0, import1, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/><my-component/>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "new page";
+}
+",
+}
+`;
+
+exports[`gen-md builder > works 6`] = `
+{
+  "index.ts": "import { Route } from '@angular/router';
+import route0 from "./subdirectory2";
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "overview" },
+  {
+    path: "overview",
+    loadComponent: async () => (await import("./overview.component")).default
+  },
+  {
+    path: "myroute1",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    },
+    loadComponent: async () => (await import("./myroute1.component")).default
+  },
+  {
+    path: "myroute2",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    },
+    loadComponent: async () => (await import("./myroute2.component")).default
+  },
+  {
+    path: "subdirectory",
+    data: {
+      "someInheritedData": "someInheritedValue"
+    },
+    loadComponent: async () => (await import("./subdirectory.component")).default
+  },
+  {
+    path: "subdirectory2",
+    children: route0
+  }] satisfies Route[];
+",
+  "subdirectory.component.ts": "import { Component } from '@angular/core';
+
+
+@Component({
+  selector: "md-route-subdirectory",
+  preserveWhitespaces: true,
+  imports: [
+    
+  ],
+  template: ""
+})
+export default class MarkdownComponent {
+  
+}
+",
+}
+`;
+
+exports[`gen-md builder > works with front-matter type 1`] = `
+{
+  "index.ts": "import { MyFrontMatterMetadata as FrontmatterType } from "../../../metadataInterface";
+import { Route } from '@angular/router';
+import route0 from "./subdirectory";
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "overview" },
+  {
+    path: "overview",
+    loadComponent: async () => (await import("./overview.component")).default
+  },
+  {
+    path: "myroute1",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./myroute1.component")).default
+  },
+  {
+    path: "myroute2",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./myroute2.component")).default
+  },
+  {
+    path: "subdirectory",
+    data: {
+      "someInheritedData": "someInheritedValue"
+    } satisfies Partial<FrontmatterType>,
+    children: route0
+  }] satisfies Route[];
+",
+  "myroute1.component.ts": "import { Component } from '@angular/core';
+
+
+@Component({
+  selector: "md-route-myroute1",
+  preserveWhitespaces: true,
+  imports: [
+    
+  ],
+  template: "<div class=\\"mb-4\\">Test route 1</div>"
+})
+export default class MarkdownComponent {
+  
+}
+",
+  "myroute2.component.ts": "import { Component } from '@angular/core';
+
+
+@Component({
+  selector: "md-route-myroute2",
+  preserveWhitespaces: true,
+  imports: [
+    
+  ],
+  template: "<div class=\\"mb-4\\">Test route 1</div>"
+})
+export default class MarkdownComponent {
+  
+}
+",
+  "overview.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+
+
+@Component({
+  selector: "md-route-overview",
+  preserveWhitespaces: true,
+  imports: [
+    import0, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/><div class=\\"mb-4\\">Overview page</div>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "Overview";
+}
+",
+  "subdirectory/index.ts": "import { MyFrontMatterMetadata as FrontmatterType } from "../../../../metadataInterface";
+import { Route } from '@angular/router';
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "subroute1" },
+  {
+    path: "subroute1",
+    data: {
+      "someData": "myValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./subroute1.component")).default
+  }] satisfies Route[];
+",
+  "subdirectory/subroute1.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+
+
+@Component({
+  selector: "md-route-subdirectory-subroute1",
+  preserveWhitespaces: true,
+  imports: [
+    import0, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "Route 1";
+}
+",
+}
+`;
+
+exports[`gen-md builder > works with front-matter type 2`] = `
+{
+  "index.ts": "import { MyFrontMatterMetadata as FrontmatterType } from "../../../metadataInterface";
+import { Route } from '@angular/router';
+import route0 from "./subdirectory";
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "overview" },
+  {
+    path: "overview",
+    loadComponent: async () => (await import("./overview.component")).default
+  },
+  {
+    path: "myroute1",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./myroute1.component")).default
+  },
+  {
+    path: "myroute2",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./myroute2.component")).default
+  },
+  {
+    path: "newpage",
+    loadComponent: async () => (await import("./newpage.component")).default
+  },
+  {
+    path: "subdirectory",
+    data: {
+      "someInheritedData": "someInheritedValue"
+    } satisfies Partial<FrontmatterType>,
+    children: route0
+  }] satisfies Route[];
+",
+  "newpage.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+
+
+@Component({
+  selector: "md-route-newpage",
+  preserveWhitespaces: true,
+  imports: [
+    import0, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "new page";
+}
+",
+}
+`;
+
+exports[`gen-md builder > works with front-matter type 3`] = `
+{
+  "newpage.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+
+
+@Component({
+  selector: "md-route-newpage",
+  preserveWhitespaces: true,
+  imports: [
+    import0, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/><div class=\\"mb-4\\">Modified content</div>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "new page";
+}
+",
+}
+`;
+
+exports[`gen-md builder > works with front-matter type 4`] = `
+{
+  "index.ts": "import { MyFrontMatterMetadata as FrontmatterType } from "../../../metadataInterface";
+import { Route } from '@angular/router';
+import route0 from "./subdirectory";
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "overview" },
+  {
+    path: "overview",
+    loadComponent: async () => (await import("./overview.component")).default
+  },
+  {
+    path: "myroute1",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./myroute1.component")).default
+  },
+  {
+    path: "myroute2",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./myroute2.component")).default
+  },
+  {
+    path: "newpage",
+    title: "New page",
+    loadComponent: async () => (await import("./newpage.component")).default
+  },
+  {
+    path: "subdirectory",
+    data: {
+      "someInheritedData": "someInheritedValue"
+    } satisfies Partial<FrontmatterType>,
+    children: route0
+  }] satisfies Route[];
+",
+}
+`;
+
+exports[`gen-md builder > works with front-matter type 5`] = `
+{
+  "newpage.component.ts": "import { Component } from '@angular/core';
+import { MdSectionComponent as import0 } from "@design-factory/df-portal-common/tags/df-md-section";
+import import1 from "@my-lib/my-import/path";
+
+
+@Component({
+  selector: "md-route-newpage",
+  preserveWhitespaces: true,
+  imports: [
+    import0, import1, 
+  ],
+  template: "<df-md-section [title]=\\"f1\\"/><my-component/>"
+})
+export default class MarkdownComponent {
+  protected readonly f1 = "new page";
+}
+",
+}
+`;
+
+exports[`gen-md builder > works with front-matter type 6`] = `
+{
+  "index.ts": "import { MyFrontMatterMetadata as FrontmatterType } from "../../../metadataInterface";
+import { Route } from '@angular/router';
+import route0 from "./subdirectory2";
+
+export default [{ path: '', pathMatch: 'full', redirectTo: "overview" },
+  {
+    path: "overview",
+    loadComponent: async () => (await import("./overview.component")).default
+  },
+  {
+    path: "myroute1",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./myroute1.component")).default
+  },
+  {
+    path: "myroute2",
+    title: "My Route Test Title",
+    data: {
+      "someData": "someValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./myroute2.component")).default
+  },
+  {
+    path: "subdirectory",
+    data: {
+      "someInheritedData": "someInheritedValue"
+    } satisfies Partial<FrontmatterType>,
+    loadComponent: async () => (await import("./subdirectory.component")).default
+  },
+  {
+    path: "subdirectory2",
+    children: route0
+  }] satisfies Route[];
+",
+  "subdirectory.component.ts": "import { Component } from '@angular/core';
+
+
+@Component({
+  selector: "md-route-subdirectory",
+  preserveWhitespaces: true,
+  imports: [
+    
+  ],
+  template: ""
+})
+export default class MarkdownComponent {
+  
+}
+",
+}
+`;

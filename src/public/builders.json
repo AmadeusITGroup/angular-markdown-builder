@@ -1,0 +1,19 @@
+{
+  "builders": {
+    "gen-demo": {
+      "implementation": "./gen-demo.js",
+      "schema": "./gen-demo.schema.json",
+      "description": "Generate Angular components that display demos and their source code."
+    },
+    "gen-entrypoints": {
+      "implementation": "./gen-entrypoints.js",
+      "schema": "./gen-entrypoints.schema.json",
+      "description": "Generate Angular secondary entry points for a set of components."
+    },
+    "gen-md": {
+      "implementation": "./gen-md.js",
+      "schema": "./gen-md.schema.json",
+      "description": "Generate Angular components corresponding to markdown files."
+    }
+  }
+}
