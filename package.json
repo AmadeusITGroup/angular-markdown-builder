@@ -33,7 +33,7 @@
     "typescript-eslint": "^8.61.1",
     "typescript-json-schema": "^0.67.4",
     "vite": "^8.0.16",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.12"
   },
   "scripts": {
     "build:check": "npm run build && npm run test -- --run && npm run lint && npm run format:check",
