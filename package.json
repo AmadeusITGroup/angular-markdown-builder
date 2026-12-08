@@ -1,7 +1,20 @@
 {
   "name": "@amadeus-it-group/angular-markdown-builder",
   "version": "0.0.0-SNAPSHOT",
+  "description": "Angular builders to generate components and routes from Markdown, for documentation portals and component library showcases.",
+  "keywords": [
+    "angular",
+    "markdown",
+    "angular-builder",
+    "documentation",
+    "design-system",
+    "marked"
+  ],
   "license": "MIT",
+  "homepage": "https://github.com/AmadeusITGroup/angular-markdown-builder#readme",
+  "bugs": {
+    "url": "https://github.com/AmadeusITGroup/angular-markdown-builder/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AmadeusITGroup/angular-markdown-builder.git"
