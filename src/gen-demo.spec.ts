@@ -182,4 +182,37 @@ describe('gen-demo builder', () => {
     const afterStopFiles = getDirectorySnapshot(watchOutput);
     expect(afterStopFiles).toEqual(addSourceFiles);
   });
+
+  it('reports demo list validation errors in watch mode and recovers once fixed', async () => {
+    const source = join(destination, 'source');
+    await fs.mkdir(source);
+    await fs.cp(join(testDir, 'demos'), join(source, 'demos'), { recursive: true });
+    const demoListPath = join(source, 'demo-list.json');
+    const validContent = await fs.readFile(join(testDir, 'demo-list.json'), 'utf-8');
+    const demoList = JSON.parse(validContent);
+    await fs.writeFile(demoListPath, JSON.stringify([{ ...demoList[0], title: undefined, tag: 3 }]));
+
+    const watchRun = await architect.scheduleBuilder('@design-factory/df-portal-common:gen-demo', {
+      source: relative(architectHost.workspaceRoot, demoListPath),
+      destination: relative(architectHost.workspaceRoot, join(destination, 'output')),
+      template: `./${relative(architectHost.workspaceRoot, join(source, 'demos', 'demo.template.ts'))}`,
+      watch: true
+    } satisfies GenDemoOptions);
+    const firstResult = await watchRun.result;
+    expect(firstResult.success).toBe(false);
+    expect(firstResult.error).toContain('Invalid demo list in');
+    expect(firstResult.error).toContain('missing required property "title"');
+    expect(firstResult.error).toContain('must be of type string but found number');
+
+    await fs.writeFile(demoListPath, JSON.stringify([{ ...demoList[0], title: undefined }]));
+    const secondResult = await firstValueFrom(watchRun.output.pipe(skip(1)));
+    expect(secondResult.success).toBe(false);
+    expect(secondResult.error).not.toContain('found number');
+    expect(secondResult.error).toContain('missing required property "title"');
+
+    await fs.writeFile(demoListPath, validContent);
+    const fixedResult = await firstValueFrom(watchRun.output.pipe(skip(2)));
+    expect(fixedResult.success, fixedResult.error).toBe(true);
+    await watchRun.stop();
+  });
 });
