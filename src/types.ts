@@ -198,5 +198,5 @@ export interface DemoItem extends Tag {
   /**
    * The name of the component the demo is showcasing.
    */
-  componentName: string;
+  componentName?: string;
 }

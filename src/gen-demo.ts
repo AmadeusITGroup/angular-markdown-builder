@@ -75,7 +75,7 @@ export default createWatchBuilder(({ source, destination, template }: GenDemoOpt
           )
           .join(','),
         '/* MAIN-IMPORT */': `${importName ? `name: ${JSON.stringify(importName)}, ` : ''}path: ${JSON.stringify(basename(importFile))}, tag: ${JSON.stringify(tag)}`,
-        '/* COMPONENT-NAME */': escapeStringLiteral(componentName)
+        '/* COMPONENT-NAME */': escapeStringLiteral(componentName ?? '')
       });
       demoFiles++;
       watchManager.writeFileSync(`${destination}/${tag}.ts`, tpl);
