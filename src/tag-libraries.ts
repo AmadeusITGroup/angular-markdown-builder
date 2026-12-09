@@ -2,6 +2,7 @@ import { createRequire } from 'module';
 import { join } from 'path';
 import { isLocalImport } from './import';
 import type { Tag, TagLibrary, TagLibraryRef } from './types';
+import { parseJson, validateTagLibrary } from './validate';
 import { watchManager, wrapFn } from './watch-manager';
 
 export interface TagWithLibrary extends Tag {
@@ -34,7 +35,10 @@ export const processTagLibs = wrapFn((libraries: TagLibraryRef[], workspaceRoot:
       library = { importPath: library };
     }
     const libraryAbsolutePath = require.resolve(library.resolvedPath ?? library.importPath);
-    const libraryContent: TagLibrary = JSON.parse(watchManager.readFileSync(libraryAbsolutePath));
+    const libraryContent = validateTagLibrary(
+      parseJson(watchManager.readFileSync(libraryAbsolutePath), libraryAbsolutePath),
+      libraryAbsolutePath
+    );
     addLibrary(tags, libraryContent, isLocalImport(library.importPath) ? libraryAbsolutePath : library.importPath);
   }
   return tags;
