@@ -420,7 +420,7 @@ Each entry has the following structure:
 - `importFileFromDemo` _(optional, only use it if you export your demo components in an Angular library)_: Similar to `importFile`, and used instead of `importFile` if present. This is useful if the import to be used in the generated demo component (which may have to refer to an entrypoint that is generated later) is different from the `importFile` (that is usually relative to the `demo-list.json` file itself). It allows to use the same `demo-list.json` file both as the source input of the `gen-demo` builder and as a tag library input for the `gen-md` and/or `gen-entrypoints` builders.
 - `sourceFolder` _(optional)_: The folder (relative to the `demo-list.json` file) where the source files are located. All `.ts`, `.html`, `.css` and `.scss` files it contains (recursively) are passed to the template as `FILES`. If not defined, the folder containing `importFile` will be used.
 - `importName` _(optional)_: The name of the Angular component class to import from the file specified in `importFile` or `importFileFromDemo`. If not defined, the default export will be used.
-- `componentName`: The name of the component the demo is showcasing.
+- `componentName` _(optional)_: The name of the component the demo is showcasing. If not defined, `/* COMPONENT-NAME */` is replaced with an empty string.
 
 ### Integration with markdown files
 
