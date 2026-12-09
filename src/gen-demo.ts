@@ -5,6 +5,7 @@ import { basename } from 'path/posix';
 import { createImport } from './import';
 import { createReplacer } from './replace';
 import type { DemoItem, DemoList, GenDemoOptions, Tag } from './types';
+import { parseJson, validateDemoList } from './validate';
 import { createWatchBuilder } from './watch-builder';
 import { watchManager, wrapFn } from './watch-manager';
 
@@ -90,7 +91,7 @@ export default createWatchBuilder(({ source, destination, template }: GenDemoOpt
   const fullProcess = wrapFn(() => {
     const require = createRequire(join(context.workspaceRoot, 'angular.json'));
     const demoComponentTemplate = watchManager.readFileSync(require.resolve(template));
-    const demoList: DemoList = JSON.parse(watchManager.readFileSync(source));
+    const demoList: DemoList = validateDemoList(parseJson(watchManager.readFileSync(source), source), source);
     const demos = demoList.map((demoItem) => processDemo(demoItem, demoComponentTemplate));
     watchManager.writeFileSync(join(destination, 'components.json'), JSON.stringify(demos, null, 2));
   });
