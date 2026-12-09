@@ -356,12 +356,12 @@ import { DemoComponent } from '@design-factory/df-portal-common/components/demo'
 })
 export class DemoTemplateComponent {
   readonly title = input('/* TITLE */');
-  readonly files = [
-    /* FILES */
-  ];
-  readonly mainImport: { name?: string; path: string; tag: string } = {
-    /* MAIN-IMPORT */
-  } as { name?: string; path: string; tag: string };
+  readonly files = [/* FILES */];
+  readonly mainImport: { name?: string; path: string; tag: string } = {/* MAIN-IMPORT */} as {
+    name?: string;
+    path: string;
+    tag: string;
+  };
   readonly componentName = '/* COMPONENT-NAME */';
 }
 ```
