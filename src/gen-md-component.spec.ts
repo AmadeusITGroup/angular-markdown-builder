@@ -33,8 +33,7 @@ const codeComponentImport = {
 const findPropertyValue = (obj: ObjectLiteralExpression, name: string) => {
   return (
     obj.properties.find((p) => isPropertyAssignment(p) && isIdentifier(p.name) && p.name.text === name) as
-      | PropertyAssignment
-      | undefined
+      PropertyAssignment | undefined
   )?.initializer;
 };
 
