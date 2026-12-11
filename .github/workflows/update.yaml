@@ -1,0 +1,25 @@
+name: update
+
+on:
+  schedule:
+    - cron: '23 1 4 * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: rm -f package-lock.json
+      - run: npx npm-check-updates -u --peer
+      - run: npm install
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          commit-message: 'chore: Update all dependencies'
+          branch: dependencies
+          title: Update all dependencies
+          body: Update all dependencies
