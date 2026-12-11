@@ -1,5 +1,9 @@
 # @amadeus-it-group/angular-markdown-builder
 
+[![npm version](https://img.shields.io/npm/v/@amadeus-it-group/angular-markdown-builder.svg)](https://www.npmjs.com/package/@amadeus-it-group/angular-markdown-builder)
+[![CI](https://github.com/AmadeusITGroup/angular-markdown-builder/actions/workflows/ci.yaml/badge.svg)](https://github.com/AmadeusITGroup/angular-markdown-builder/actions/workflows/ci.yaml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/AmadeusITGroup/angular-markdown-builder/blob/main/LICENSE)
+
 This package provides Angular builders that are used in the Design Factory documentation portal and can help build other portals, especially those showcasing component libraries.
 
 ## Installation
