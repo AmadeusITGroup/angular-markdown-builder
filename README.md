@@ -229,7 +229,7 @@ Each entry in the array has the following structure:
 
 If the same `tag` is defined in several tag libraries, the first definition wins and a warning is displayed.
 
-Each entry of the `tagLibraries` option (in `gen-md` and `gen-entrypoints`) can be either a string (the import path) or an object with the following properties:
+Each entry of the `tagLibraries` option (in `gen-md`, `gen-entrypoints` and `gen-exports`) can be either a string (the import path) or an object with the following properties:
 
 - `importPath`: path of the tag library, relative to the workspace root (i.e. starting with `./` or `../`) or referring to a npm package. It is used in the generated code.
 - `resolvedPath` _(optional)_: path used instead of `importPath` to read the tag library at build time. Useful when `importPath` cannot be resolved by node.js (for example a path alias defined in `tsconfig.json`).
@@ -421,7 +421,7 @@ Each entry has the following structure:
 - `title`: Title of the demo.
 - `tag`: HTML tag of the component to be shown in the demo. Must match the selector of the Angular component (imported with `importFile` and `importName`). The generated demo component will use this tag with the `-wrapped` suffix as its selector. So, in our example, the `df-demo-alert-basic` demo will be available in markdown as tag `df-demo-alert-basic-wrapped`.
 - `importFile`: Import path for the Angular component. A relative path is interpreted relative to `demo-list.json`; its containing directory is also the default source folder.
-- `importFileFromDemo` _(optional, only use it if you export your demo components in an Angular library)_: Similar to `importFile`, and used instead of `importFile` if present. This is useful if the import to be used in the generated demo component (which may have to refer to an entrypoint that is generated later) is different from the `importFile` (that is usually relative to the `demo-list.json` file itself). It allows to use the same `demo-list.json` file both as the source input of the `gen-demo` builder and as a tag library input for the `gen-md` and/or `gen-entrypoints` builders.
+- `importFileFromDemo` _(optional, only needed if you export your demo components through ng-packagr entry points; with `gen-exports`, wrappers can import demos relatively)_: Similar to `importFile`, and used instead of `importFile` if present. This is useful if the import to be used in the generated demo component (which may have to refer to an entrypoint that is generated later) is different from the `importFile` (that is usually relative to the `demo-list.json` file itself). It allows to use the same `demo-list.json` file both as the source input of the `gen-demo` builder and as a tag library input for the `gen-md`, `gen-exports` and/or `gen-entrypoints` builders.
 - `sourceFolder` _(optional)_: The folder (relative to the `demo-list.json` file) where the source files are located. All `.ts`, `.html`, `.css` and `.scss` files it contains (recursively) are passed to the template as `FILES`. If not defined, the folder containing `importFile` will be used.
 - `importName` _(optional)_: The name of the Angular component class to import from the file specified in `importFile` or `importFileFromDemo`. If not defined, the default export will be used.
 - `componentName`: The name of the component the demo is showcasing.
@@ -467,9 +467,78 @@ The exact features of the wrapped components depend on the template file used to
 
 Note: the `demo-list.json` file can also be used directly as a tag library in the `gen-md` builder configuration. In that case, you would use the original tag names (without the `-wrapped` suffix) in your markdown files, and you would only get the component (without the wrapper that allows to display the source code).
 
-## Entry points generation (`gen-entrypoints` builder)
+## Exports generation (`gen-exports` builder)
 
 **Warning: in most cases, you will not need this builder. It is only useful to build an Angular library that exports a tag library.**
+
+This package provides a `gen-exports` builder that maintains the `exports` field of a `package.json` file, with one entry point per tag of a tag library. It targets libraries built with `@angular/build:library`, where every key of `exports` whose target is a `.ts` file is bundled as its own entry point (and chunk boundary).
+
+### Builder configuration
+
+| Option             | Type              | Default     | Description                                                                                                               |
+| ------------------ | ----------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `tagLibraries`     | `TagLibraryRef[]` | (required)  | Tag libraries to export. They must be local files (an npm package cannot export files it does not own).                   |
+| `packageJson`      | `string`          | (required)  | Path (relative to the workspace root) of the `package.json` whose `exports` is managed.                                   |
+| `exportsPrefix`    | `string`          | `"./tags/"` | Managed keys are `<exportsPrefix><tag>`. Must start with `./` and end with `/`.                                           |
+| `tagLibrary`       | `string`          | (none)      | Optional path (relative to the workspace root) of a merged tag library to write, whose `importFile` values are `./<tag>`. |
+| `checkPackageJson` | `boolean`         | `false`     | Do not write anything; fail if `package.json` is not up to date. The generated tag library file is not checked.           |
+
+```jsonc
+"generate-exports": {
+  "builder": "@amadeus-it-group/angular-markdown-builder:gen-exports",
+  "options": {
+    "tagLibraries": ["./projects/your-project/src/demo.gen/components.json"],
+    "packageJson": "projects/your-project/package.json",
+    "tagLibrary": "projects/your-project/tags.json"
+  }
+}
+```
+
+```bash
+ng run your-project:generate-exports
+ng run your-project:generate-exports --check-package-json
+```
+
+Keys of `exports` that do not start with `exportsPrefix` are left untouched and in place. **Every key starting with `exportsPrefix` is fully owned by the builder**: stale keys are removed, and existing ones (even with custom conditions) are replaced. When `tagLibrary` is set, the builder also manages its export, `<exportsPrefix><file name of tagLibrary>` (e.g. `./tags/components.json`), with the value `{ "default": "./<path of tagLibrary relative to package.json>" }` (the tag library file must be inside the package folder, and its folder is created if needed). Managed keys are sorted alphabetically and inserted where the first previously managed key was (or at the end). The `package.json` file is always rewritten with its (possibly unchanged) content.
+
+When using `tagLibrary`, configure the `@angular/build:library` build target to copy the generated file as an asset. Its output path must match the path in the `package.json` export. For the example above, add this to the build target options in `angular.json`:
+
+```json
+"assets": [
+  {
+    "glob": "tags.json",
+    "input": "projects/your-project",
+    "output": "."
+  }
+]
+```
+
+Run `generate-exports` before building the library so the asset exists.
+
+For CI, commit the generated `package.json` exports; the generated tag library does not need to be committed. Generate any prerequisite source files, then run `generate-exports --check-package-json` to detect stale exports without writing files. After the check passes, run `generate-exports` normally to generate the tag library before building.
+
+Before:
+
+```json
+{ "exports": { ".": "./src/index.ts" } }
+```
+
+After (for a tag `df-demo-alert-basic-wrapped` whose `importFile` is `./src/demo.gen/df-demo-alert-basic`):
+
+```json
+{
+  "exports": {
+    ".": "./src/index.ts",
+    "./tags/df-demo-alert-basic-wrapped": "./src/demo.gen/df-demo-alert-basic.ts"
+  }
+}
+```
+
+The target files must exist and be inside the directory of the `package.json` file. The `exports` field must be absent or an object containing subpaths.
+
+## Entry points generation (`gen-entrypoints` builder, deprecated)
+
+**Deprecated: use the [`gen-exports` builder](#exports-generation-gen-exports-builder) instead. This builder is only useful with ng-packagr.**
 
 This package provides a `gen-entrypoints` builder to generate entry point files for Angular libraries that export a tag library, based on a source JSON file containing the list of components to include in the entry points.
 
@@ -540,7 +609,7 @@ The generated `index.ts` uses `export *`, which does not re-export a default exp
 
 ### Entry point constraints
 
-Note that ng-packagr requires each entry point not to directly reference files referenced by other entry points.
+Note that ng-packagr (unlike `@angular/build:library`, which allows entry points to share modules) requires each entry point not to directly reference files referenced by other entry points.
 
 If this happens, you can get a strange error such as:
 
@@ -552,7 +621,7 @@ This issue can be resolved by exposing the shared API through a dedicated entry 
 
 ## Watch mode
 
-All builders (`gen-md`, `gen-demo`, and `gen-entrypoints`) support a `watch` parameter. When enabled, the builder monitors relevant source files and directories for changes, automatically regenerating output as needed. This is useful during development to keep generated components, routes, and entry points up to date without manual intervention.
+The `gen-md`, `gen-demo`, and `gen-entrypoints` builders support a `watch` parameter. When enabled, the builder monitors relevant source files and directories for changes, automatically regenerating output as needed. This is useful during development to keep generated components, routes, and entry points up to date without manual intervention.
 
 The destination is cleared on startup, not on every change. In `gen-md`, the custom renderer module is loaded at startup and its changes are not watched; restart the builder after changing it. The demo template, tag-library JSON files, and source files read by the builders are watched.
 

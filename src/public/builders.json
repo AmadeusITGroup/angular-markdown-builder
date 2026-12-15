@@ -8,7 +8,12 @@
     "gen-entrypoints": {
       "implementation": "./gen-entrypoints.js",
       "schema": "./gen-entrypoints.schema.json",
-      "description": "Generate Angular secondary entry points for a set of components."
+      "description": "Deprecated: use gen-exports."
+    },
+    "gen-exports": {
+      "implementation": "./gen-exports.js",
+      "schema": "./gen-exports.schema.json",
+      "description": "Generate the package.json exports (one entry point per tag) for a set of components."
     },
     "gen-md": {
       "implementation": "./gen-md.js",

@@ -31,6 +31,7 @@ export interface GenDemoOptions {
 
 /**
  * Options for the gen-entrypoints builder.
+ * @deprecated Use the gen-exports builder instead.
  */
 export interface GenEntryPointsOptions {
   /**
@@ -199,4 +200,41 @@ export interface DemoItem extends Tag {
    * The name of the component the demo is showcasing.
    */
   componentName: string;
+}
+
+/**
+ * Options for the gen-exports builder.
+ */
+export interface GenExportsOptions {
+  /**
+   * List of tag libraries to be used when generating exports.
+   * Each tag of these (local) tag libraries gets its own key in the "exports" field of the package.json file.
+   */
+  tagLibraries: TagLibraryRef[];
+
+  /**
+   * Path to the package.json file whose "exports" field is managed.
+   * The path should be relative to the root of the workspace (containing the angular.json file).
+   */
+  packageJson: string;
+
+  /**
+   * Prefix of the managed keys in "exports" (each key is the prefix followed by the tag name).
+   * All keys starting with this prefix are fully owned by the builder. Must start with "./" and end with "/".
+   * @default "./tags/"
+   */
+  exportsPrefix?: string;
+
+  /**
+   * Optional path to a merged tag library file to write, whose importFile values are "./<tag>".
+   * The path should be relative to the root of the workspace (containing the angular.json file).
+   */
+  tagLibrary?: string;
+
+  /**
+   * If true, nothing is written and the builder fails if the package.json file is not up to date.
+   * The generated tag library file is not checked.
+   * @default false
+   */
+  checkPackageJson?: boolean;
 }
