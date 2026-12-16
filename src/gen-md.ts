@@ -159,14 +159,9 @@ export default createWatchBuilder(
     });
 
     const fullProcess = wrapFn(() => {
-      try {
-        watchManager.watchRecursively(rootSourceFolder);
-        const tagLibs = processTagLibs(importFilesList ?? [], context.workspaceRoot);
-        processFolder('', tagLibs);
-      } catch (error) {
-        context.logger.error(`Error during processing: ${(error as any).message ?? error}`);
-        throw error;
-      }
+      watchManager.watchRecursively(rootSourceFolder);
+      const tagLibs = processTagLibs(importFilesList ?? [], context.workspaceRoot);
+      processFolder('', tagLibs);
     });
 
     let routeFiles = 0;

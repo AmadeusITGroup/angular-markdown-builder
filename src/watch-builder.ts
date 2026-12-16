@@ -16,7 +16,12 @@ export const createWatchBuilder = <Options extends { watch?: boolean }>(
             processFn();
             observer.next({ success: true });
           } catch (error) {
-            observer.next({ success: false, error: `${(error as any).message ?? error}` });
+            const message = `${(error as any).message ?? error}`;
+            if (watch) {
+              // the Angular CLI only displays the error of a failed result when the builder completes
+              context.logger.error(message);
+            }
+            observer.next({ success: false, error: message });
           }
         });
         watcher.run();
