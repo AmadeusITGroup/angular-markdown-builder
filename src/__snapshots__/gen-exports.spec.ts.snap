@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`gen-exports builder > generates managed keys, keeps unmanaged ones in place and replaces stale ones 1`] = `
+"{
+  "name": "my-lib",
+  "version": "1.0.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tags/another-demo-tag": "./demos/another-demo/anotherdemo.component.ts",
+    "./tags/tags.json": {
+      "default": "./tmp/tags.json"
+    },
+    "./tags/test-demo-tag": "./demos/test-demo/testdemo.component.ts",
+    "./other": "./other.ts"
+  },
+  "sideEffects": false
+}
+"
+`;
+
+exports[`gen-exports builder > generates managed keys, keeps unmanaged ones in place and replaces stale ones 2`] = `
+"[
+  {
+    "tag": "test-demo-tag",
+    "importName": "TestDemoComponent",
+    "importFile": "./test-demo-tag"
+  },
+  {
+    "tag": "another-demo-tag",
+    "importFile": "./another-demo-tag"
+  }
+]
+"
+`;

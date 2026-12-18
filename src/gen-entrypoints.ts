@@ -36,6 +36,7 @@ export default createWatchBuilder(({ tagLibraries, destination, skipNgPackage }:
   });
 
   let entryPoints = 0;
+  context.logger.warn('The gen-entrypoints builder is deprecated: use gen-exports instead.');
   destination = resolve(context.workspaceRoot, destination);
   rmSync(destination, { recursive: true, force: true });
   return () => {

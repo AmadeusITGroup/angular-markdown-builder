@@ -30,6 +30,7 @@ const getSchemas = () => {
       { fileName: 'gen-demo.schema.json', typeName: 'GenDemoOptions' },
       { fileName: 'gen-md.schema.json', typeName: 'GenMDOptions' },
       { fileName: 'gen-entrypoints.schema.json', typeName: 'GenEntryPointsOptions' },
+      { fileName: 'gen-exports.schema.json', typeName: 'GenExportsOptions' },
       { fileName: 'demo-list.schema.json', typeName: 'DemoList', noExtraProps: false },
       { fileName: 'tag-library.schema.json', typeName: 'TagLibrary', noExtraProps: false }
     ]) {
@@ -56,7 +57,8 @@ export default defineConfig({
       input: {
         'gen-demo': './src/gen-demo.ts',
         'gen-md': './src/gen-md.ts',
-        'gen-entrypoints': './src/gen-entrypoints.ts'
+        'gen-entrypoints': './src/gen-entrypoints.ts',
+        'gen-exports': './src/gen-exports.ts'
       }
     },
     assetsDir: '.'
